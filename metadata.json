@@ -1,0 +1,6 @@
+{
+  "name": "LIKKU AI",
+  "description": "Your personal multimodal AI assistant for intelligent chat, vision & photo analysis, AI photo editing, image & video generation, real-time Live AI voice and camera, document analysis, coding, and personal gallery.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

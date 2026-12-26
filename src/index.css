@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-royal-gold: #D4AF37;
+  --color-royal-gold-light: #E8C96A;
+  --color-royal-gold-dark: #A6821F;
+  --color-royal-blue: #2563EB;
+  --color-royal-sapphire: #1D4ED8;
+  --color-obsidian: #050A14;
+  --color-navy-surface: #0B1222;
+  --color-navy-elevated: #101A30;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Refined gold gradient text strictly for royal wordmark */
+.likku-gold-text {
+  background: linear-gradient(135deg, #F5DFA0 0%, #D4AF37 52%, #A67E1E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle custom scrollbars for chat & studio panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.22);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.45);
+}
+
+/* Markdown prose typography */
+.likku-prose {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.likku-prose p {
+  margin-bottom: 0.75rem;
+}
+
+.likku-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.likku-prose h1, .likku-prose h2, .likku-prose h3, .likku-prose h4 {
+  font-weight: 600;
+  margin-top: 1.15rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.likku-prose h1 { font-size: 1.25rem; }
+.likku-prose h2 { font-size: 1.125rem; }
+.likku-prose h3 { font-size: 1rem; }
+
+.likku-prose ul, .likku-prose ol {
+  margin-left: 1.25rem;
+  margin-bottom: 0.75rem;
+  padding-left: 0.25rem;
+}
+
+.likku-prose ul { list-style-type: disc; }
+.likku-prose ol { list-style-type: decimal; }
+
+.likku-prose li {
+  margin-bottom: 0.25rem;
+}
+
+.likku-prose blockquote {
+  border-left: 2px solid #D4AF37;
+  padding-left: 0.9rem;
+  margin: 0.75rem 0;
+  opacity: 0.9;
+}
+
+.likku-prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.25rem;
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.dark .likku-prose code:not(pre code) {
+  background: rgba(212, 175, 55, 0.14);
+  color: #F3D98B;
+}
+
+.likku-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+
+.likku-prose th, .likku-prose td {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.likku-prose th {
+  font-weight: 600;
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.dark .likku-prose th {
+  background: rgba(212, 175, 55, 0.08);
+}
+
+/* Smooth fade-in for streamed messages & views */
+@keyframes likkuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.likku-animate-in {
+  animation: likkuFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .likku-animate-in {
+    animation: none;
+  }
+}
